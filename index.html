@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Maya · May 9–16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:    #f7f4ee;
+    --paper-2:  #efe9dd;
+    --rule:     #d8d2c4;
+    --ink:      #1c1a17;
+    --ink-2:    #4a4640;
+    --ink-3:    #8a857a;
+    --accent:   #7d3a3a;
+    --accent-2: #5a2828;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    min-height: 100vh;
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(0,0,0,0.025), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(125,58,58,0.04), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── Top bar ─── */
+  .topbar {
+    display: flex; justify-content: flex-end; align-items: center;
+    padding: 28px 0 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .counter strong { color: var(--ink); font-weight: 600; }
+
+  /* ─── Hero ─── */
+  .hero {
+    padding: 100px 0 80px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero .kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 7vw, 4.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero .dates {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--ink-2);
+    margin-bottom: 36px;
+  }
+  .hero p.lede {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 560px;
+    margin: 0;
+    font-weight: 300;
+  }
+
+  /* ─── Day list ─── */
+  .days { padding: 32px 0 80px; }
+  .day {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 32px;
+    align-items: baseline;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    transition: background 0.25s ease;
+    position: relative;
+  }
+  .day:hover { background: rgba(125,58,58,0.025); }
+  .day:hover .day-title { color: var(--accent); }
+  .day:hover .day-cta {
+    color: var(--accent);
+    transform: translateX(-2px);
+  }
+
+  .day-num {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.05rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .day-meta { min-width: 0; }
+  .day-date {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .day-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.7rem;
+    line-height: 1.2;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    transition: color 0.25s ease;
+  }
+  .day-title em {
+    font-style: italic;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .day-cta {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  .day.unlocked { cursor: default; }
+  .day.unlocked:hover { background: transparent; }
+  .day.unlocked:hover .day-title { color: var(--ink); }
+  .day.unlocked .day-cta { color: var(--accent); }
+  .day.unlocked .reveal {
+    grid-column: 2 / 4;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    animation: fadeUp 0.5s ease;
+  }
+  .day.unlocked .reveal-body {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .day.unlocked .reveal-note {
+    margin-top: 14px;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Finale ─── */
+  .finale {
+    padding: 0; border-top: 1px solid var(--rule);
+    opacity: 0; max-height: 0; overflow: hidden;
+    transition: opacity 0.6s ease, max-height 0.6s ease, padding 0.6s ease;
+  }
+  .finale.visible {
+    opacity: 1; max-height: 1000px;
+    padding: 80px 0 120px;
+  }
+  .finale .kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .finale h2 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+    margin: 0 0 24px;
+    letter-spacing: -0.02em;
+  }
+  .finale h2 em { font-style: italic; color: var(--accent); }
+  .finale p {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.2rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 560px;
+    font-weight: 300;
+  }
+  .finale .signature {
+    margin-top: 32px;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ─── Modal ─── */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(28,26,23,0.6);
+    z-index: 100;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 24px;
+    animation: bgFade 0.25s ease;
+  }
+  .overlay.active { display: flex; }
+  @keyframes bgFade { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--paper);
+    max-width: 580px;
+    width: 100%;
+    padding: 56px 56px 44px;
+    box-shadow: 0 50px 100px -20px rgba(28,26,23,0.4);
+    border: 1px solid var(--rule);
+    position: relative;
+    animation: modalRise 0.35s cubic-bezier(.2,.8,.2,1);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  @keyframes modalRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .modal .close {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: none;
+    width: 32px; height: 32px;
+    color: var(--ink-3);
+    cursor: pointer; line-height: 1;
+    font-size: 1.4rem;
+  }
+  .modal .close:hover { color: var(--ink); }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .modal-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .modal-step {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Stepper dots */
+  .stepper {
+    display: flex; gap: 8px;
+    margin-bottom: 32px;
+  }
+  .stepper-dot {
+    width: 28px; height: 2px;
+    background: var(--rule);
+    transition: background 0.3s;
+  }
+  .stepper-dot.done { background: var(--accent); }
+  .stepper-dot.active { background: var(--ink); }
+
+  .modal h2 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 32px;
+    color: var(--ink);
+  }
+
+  .puzzle-prompt {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 28px;
+  }
+  .puzzle-prompt em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .puzzle-image {
+    width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    background: #ece5d5;
+    margin-bottom: 24px;
+    border: 1px solid var(--rule);
+  }
+
+  .puzzle-input {
+    width: 100%;
+    padding: 14px 0;
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.2rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    color: var(--ink);
+    outline: none;
+    transition: border-color .25s;
+  }
+  .puzzle-input::placeholder {
+    color: var(--ink-3);
+    font-style: italic;
+  }
+  .puzzle-input:focus { border-color: var(--accent); }
+  .puzzle-input.shake { animation: shake .5s; border-color: var(--accent); }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%,60% { transform: translateX(-4px); }
+    40%,80% { transform: translateX(4px); }
+  }
+
+  .puzzle-options {
+    display: flex; flex-direction: column;
+    margin: 4px 0 0;
+    border-top: 1px solid var(--rule);
+  }
+  .puzzle-option {
+    text-align: left;
+    padding: 18px 4px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.1rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all .2s;
+    line-height: 1.4;
+  }
+  .puzzle-option::before {
+    content: "→ ";
+    color: var(--ink-3);
+    margin-right: 8px;
+    transition: color 0.2s, margin-right 0.2s;
+  }
+  .puzzle-option:hover { color: var(--accent); }
+  .puzzle-option:hover::before {
+    color: var(--accent);
+    margin-right: 14px;
+  }
+  .puzzle-option.wrong {
+    animation: shake .5s;
+    color: var(--accent-2);
+  }
+  .puzzle-option.right {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .modal-actions {
+    display: flex; gap: 16px; align-items: center;
+    margin-top: 24px;
+  }
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    cursor: pointer;
+    transition: all .25s;
+    font-weight: 500;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-3);
+    border: none;
+    padding: 14px 0;
+  }
+  .btn-ghost:hover { color: var(--ink); }
+
+  .hint {
+    margin-top: 18px;
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    color: var(--ink-3);
+    font-size: 1rem;
+    min-height: 1.5em;
+    line-height: 1.5;
+  }
+  .hint.error { color: var(--accent); }
+  .hint.success {
+    color: var(--accent);
+    font-style: normal;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+
+  /* ─── Sweet note phase ─── */
+  .sweet-note {
+    padding: 24px 0 8px;
+    animation: fadeUp 0.45s ease;
+  }
+  .sweet-note .corner-mark {
+    font-family: 'Source Serif 4', serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .sweet-note p {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.4rem;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0;
+    font-weight: 400;
+  }
+  .sweet-note p + p { margin-top: 16px; }
+
+  /* ─── After-correct beat ─── */
+  .after-correct {
+    padding: 16px 0 8px;
+    animation: fadeUp 0.45s ease;
+  }
+  .after-correct .check-mark {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .after-correct p {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.2rem;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 14px;
+    font-weight: 400;
+  }
+  .after-correct p:last-of-type { margin-bottom: 0; }
+  .after-correct p em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* ─── Intro / letter phase ─── */
+  .intro-note {
+    padding: 8px 0 8px;
+    animation: fadeUp 0.45s ease;
+  }
+  .intro-note p {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.2rem;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 18px;
+    font-weight: 400;
+  }
+  .intro-note p:last-of-type { margin-bottom: 0; }
+  .intro-note p em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .intro-note p:first-child {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+
+  /* ─── Reveal phase ─── */
+  .reveal-phase { animation: fadeUp 0.5s ease; }
+  .reveal-modal-body {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .reveal-modal-note {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 36px 0 60px;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+  }
+  footer button {
+    background: none; border: none;
+    color: var(--ink-3);
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    padding: 0;
+  }
+  footer button:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 24px; }
+    .hero { padding: 60px 0 50px; }
+    .day { grid-template-columns: 36px 1fr; gap: 18px; padding: 22px 0; }
+    .day-cta { display: none; }
+    .day-title { font-size: 1.35rem; }
+    .modal { padding: 44px 24px 28px; }
+    .topbar { font-size: 0.65rem; }
+    .stepper-dot { width: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="topbar">
+    <div class="counter"><strong id="counterNum">0</strong> / <span id="counterTotal">7</span> unlocked</div>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">For Maya · Barcelona Itinerary</div>
+    <h1>Eight days, <em>eight doors</em>.</h1>
+    <div class="dates">May 9 to May 16, 2026</div>
+    <p class="lede">Each day is locked behind five small questions. Answer them and you'll see what's waiting.</p>
+  </section>
+
+  <section class="days" id="days"></section>
+
+  <section class="finale" id="finale">
+    <div class="kicker">Fin</div>
+    <h2>You found <em>all of them</em>.</h2>
+    <p>Of course you did. You know us better than anyone. I can't wait to live each of these days with you. Pack light, sleep early, and bring that laugh I love.</p>
+    <div class="signature">Yours, always.</div>
+  </section>
+
+  <footer>
+    <span>For Maya · 2026</span>
+    <button id="resetBtn" title="Clears unlocked days">Reset</button>
+  </footer>
+
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="close" id="closeBtn" aria-label="Close">×</button>
+    <div class="modal-head">
+      <div class="modal-eyebrow" id="modalDay"></div>
+      <div class="modal-step" id="modalStep"></div>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ✦  CUSTOMIZE EVERYTHING IN THIS BLOCK  ✦
+
+   Each day has 5 questions. After all 5 are answered correctly,
+   she sees a "sweet note", taps Next, and the actual plan reveals.
+
+   Question shape:
+     { type: "text" | "choice",
+       prompt: "the question (HTML allowed; <em>...</em> for accent)",
+       options: ["a","b","c","d"],   // choice only
+       answer: "..." | ["...", "..."], // text answers are case-insensitive
+                                       // arrays = multiple accepted variants
+       hint: "shown when she taps Hint"
+     }
+
+   ============================================================ */
+const CONFIG = {
+  her: "Maya",
+  days: [
+
+    /* ════════════════════════════════════════════════════════════
+       DAY 1 · MAY 9 · TRAVEL DAY → BARCELONA
+       Theme for questions: travel memories, things we've done together
+       in the air and in airports. Five photos, one MC each.
+       ════════════════════════════════════════════════════════════ */
+    {
+      date: "Saturday · May 9",
+      lockedTitle: "And so it begins.",
+      intro: [
+        "Hi my love,",
+        "Welcome to Barcelona. It has been a long time without you, and I am so glad that you landed here safely.",
+        "Watching you walk through those gates made me think about every other airport we've been in. Every other plane. Every other version of us in transit. And there are <em>so many</em> of them. We've lived a lot of our love story on the way to somewhere.",
+        "So I went back through our photos and pulled some of my favorites. From the very beginning of us, all the way up to right now. Watch them with me?"
+      ],
+      questions: [
+        {
+          // Video: airport check-in counter — Maya recounting the mad-dash morning
+          // of our honeymoon flight (8 AM points-deal find, 4 PM departure).
+          type: "choice",
+          image: "images/day1-q1.mp4",
+          prompt: "This was our honeymoon. The longest trip we've ever taken, and the trip that everything else had been building toward. You're at the counter retelling how we just <em>barely</em> caught this flight. Why was it such a mad dash?",
+          options: [
+            "We slept through the alarm",
+            "I booked us a last-minute business-class deal that morning",
+            "The Uber driver got lost",
+            "We almost forgot our passports"
+          ],
+          answer: "I booked us a last-minute business-class deal that morning",
+          hint: "Wake-up: 8 AM. Takeoff: 4 PM. Points. We hadn't even started packing.",
+          afterCorrect: [
+            "I know my spontaneity sends your overthinker brain into a quiet spiral. And every time it does, you stay right there with me, finding the middle ground between my impulse and your calm.",
+            "Mornings like that are what inspire us to build the life we have. And we do work hard for the right to travel <em>like that</em>, together."
+          ]
+        },
+        {
+          // Video: gate window with Southwest planes — Vegas for Maya's birthday
+          // 2021, their first real trip together. Hawaii with the jicks was one
+          // month earlier; that's where they first watched everyone disappear
+          // into the lounge while they sat at the gate. Question: her habit of
+          // falling asleep the moment she sits at a slot machine.
+          type: "choice",
+          image: "images/day1-q2.mp4",
+          prompt: "Vegas, 2021. Your birthday. The very first real trip we took together. The month before, we'd flown to Hawaii with all the jicks and watched them all disappear into a lounge while we sat at the gate. This trip was the first time we walked into one ourselves. It was also the trip where you started a small habit you've kept up at every casino since. <em>What do you do every time we sit down at the blackjack table?</em>",
+          options: [
+            "I fall asleep at the blackjack table",
+            "I cash out the second I win a hand",
+            "I make a friend with the dealer",
+            "I bet way too much on one hand"
+          ],
+          answer: "I fall asleep at the blackjack table",
+          hint: "Three hands in and you're gone.",
+          afterCorrect: [
+            "It's almost a ritual at this point. Three hands into blackjack and you're already on my shoulder, eyes closed. That's usually my cue that we should move on to something we'd both rather be doing.",
+            "That trip was where so much of how we travel now began. The lounge that morning was the first one we ever walked into. And it was the first time we approached a city the way we approach them now, going out of our way to find the best dinners, the best stores, the best of whatever it had to offer. I don't think we knew it then, but we were quietly setting the tone for the rest of our lives. We were figuring out what we both loved, and choosing to build that life together."
+          ]
+        },
+        {
+          // Video: business class on Emirates A380, plate of mixed nuts on her lap.
+          // The A380 has an onboard lounge bar in the back where they take a
+          // Polaroid of every couple. We held onto ours.
+          type: "choice",
+          image: "images/day1-q3.mp4",
+          prompt: "This was us flying Emirates business class. We've taken a lot of flights together by now, but this airline has one keepsake we held onto. <em>What did we keep from this flight?</em>",
+          options: [
+            "A Polaroid from the bar in the back",
+            "An Emirates pajama set",
+            "A mini bottle of champagne",
+            "The amenity kit"
+          ],
+          answer: "A Polaroid from the bar in the back",
+          hint: "Square. Instant. White-bordered.",
+          afterCorrect: [
+            "That Polaroid is one of my favorite things from any flight we've ever taken. They take one for every couple at the bar in the back, and ours is still around somewhere I can find it.",
+            "I think a lot of couples zone out on long flights. They put on headphones, lose themselves in a movie alone, drift apart for however many hours it takes to get there. You and I don't do that. We watch shows together, share music, talk through dinner, sit through the quiet stretches side by side. Even on something as ordinary as a plane, we choose to actually be with each other. That might be the thing I love most about how we travel."
+          ]
+        },
+        {
+          // Video: masked plane selfie — our first Hawaii trip with the jicks.
+          // The tradition we tried to start was making vlogs.
+          type: "choice",
+          image: "images/day1-q4.mp4",
+          prompt: "This was our very first trip to Hawaii with the jicks. There was a tradition we tried to start on this trip to document our travels together. <em>What was it?</em>",
+          options: [
+            "Making vlogs",
+            "Writing in a shared journal",
+            "Sending postcards to ourselves",
+            "Filming voice memos to each other"
+          ],
+          answer: "Making vlogs",
+          hint: "Camera pointed at us. Narration. Editing later (eventually).",
+          afterCorrect: [
+            "I love that we both want to document the way we travel. None of the time we spend pointing a camera at each other ever feels wasted, even when the footage sits in a folder for months.",
+            "I'll be honest though. There are only two or three actual vlogs to my name from all our time together. The rest of the footage is sitting in folders, untouched. I'm going to put them together for you, and that's a promise I want to keep."
+          ]
+        }
+      ],
+      sweetNote: [
+        "The way we love each other most is through travel. Through tasting everything life has to offer, side by side.",
+        "I'm so grateful we move through the world the same way. That we always want the same things, in the same direction, at the same time.",
+        "Welcome to Barcelona, my love. I'm so happy you're finally here.",
+        "Let's make this the best one yet."
+      ],
+      reveal: {
+        title: "Tapas, a siesta, a steak",
+        body: "I know you're exhausted from the flight, so today is going to be flexible. Congratulations, you already did the hardest part. Now we head back to the hotel so you can shower and get out of those clothes you've been in since Houston. Then we'll go grab some tapas, because I know you're craving jamón ibérico. After that, back to the room for a nice fat siesta. And once we wake up, I'm taking you to an Argentinian steakhouse for dinner, because I know how much you love a good filet mignon.",
+        note: "Welcome home, my love."
+      }
+    },
+
+    /* ════════════════════════════════════════════════════════════
+       DAY 2 · MAY 10 · SAN SEBASTIÁN, PARTE VIEJA
+       Theme for questions: every meal we've shared. Six photos,
+       one MC each — six questions on this day.
+       ════════════════════════════════════════════════════════════ */
+    {
+      date: "Sunday · May 10",
+      lockedTitle: "A place I've kept quiet about.",
+      questions: [
+        {
+          // Photo: bottle of Moscato d'Asti held in foreground at a steakhouse.
+          // The wine we swore was the best ever, until we realized it was
+          // basically juice. Maya opened Nikhil up to wine in general.
+          type: "choice",
+          image: "images/day2-q1.jpg",
+          prompt: "Look at the bottle in my hand. This was the wine we both swore was so good we wanted to recommend it to everyone we knew, until we realized it was basically just juice. <em>What was it?</em>",
+          options: [
+            "Moscato d'Asti",
+            "Pinot Grigio",
+            "Riesling",
+            "Prosecco"
+          ],
+          answer: "Moscato d'Asti",
+          hint: "Italian. Sparkling. Sweet enough that 'juice' was fair.",
+          afterCorrect: [
+            "What a journey we've been on with wine. I went from not drinking it at all, to only wanting the sweetest bottles, to caring about the difference between a champagne and a cava, going to wine tastings with you, and working our way through basically every variation of red we can find, with so many more still left to try.",
+            "You opened me up to a whole world I didn't know I'd love. Wine was one of the first things, and it's been so much fun figuring out the rest of it with you. I'm so grateful you're the person I get to do all of this with."
+          ]
+        },
+        {
+          // Video: massive sushi bite (probably uni roll) at Hashida, one of
+          // our favorite sushi spots. Question pivots to the only Michelin
+          // star sushi place we ever went to before moving to Austin:
+          // Sushi Nakazawa, in NYC, for Maya's birthday.
+          type: "choice",
+          image: "images/day2-q2.mp4",
+          prompt: "This was probably an uni roll, taken in a single enormous bite at Hashida, one of our favorite sushi spots of all time. But before we moved to Austin, there was only one Michelin star sushi place we ever went to, and we went for your birthday. <em>What was it?</em>",
+          options: [
+            "Sushi Nakazawa",
+            "The Chemistry Room",
+            "Nobu",
+            "Sushi by Scratch"
+          ],
+          answer: "Sushi Nakazawa",
+          hint: "Lower Manhattan. Omakase counter.",
+          afterCorrect: [
+            "Sushi has become my love language with you. I didn't even eat fish before I met you. Now I crave omakase, sit through every course, and order things I never would have looked at twice. I'm sitting here in Barcelona right now eating anchovies. (Don't worry, I'm not going to make you try them.)",
+            "I love you so much that whatever you love, I want to love it too. Sushi is no exception, and we will definitely be eating some on this trip. More importantly, today is going to be a lot of eating, with a lot of small (very big) bites coming later."
+          ]
+        },
+        {
+          // Video: hotel video from LA birthday trip. The night before, we
+          // went out to dinner at Nobu, and Maya wore a black dress that I
+          // photographed from every angle on the way back.
+          type: "choice",
+          image: "images/day2-q3.mp4",
+          prompt: "We were in LA celebrating your birthday. We had a big day ahead of us that culminated in heading out to dinner. Coming back, I couldn't get enough of you in that black dress and was snapping photos of you from every angle, because you looked incredible. <em>What restaurant were we coming back from?</em>",
+          options: [
+            "Nobu",
+            "Catch",
+            "Sushi by Scratch",
+            "Hell's Kitchen"
+          ],
+          answer: "Nobu",
+          hint: "Japanese-Peruvian. Famous for the black cod miso. Has a Malibu location.",
+          afterCorrect: [
+            "I always try to make your birthday as special as I can, because you are a deeply special human being.",
+            "This year is no different. Welcome to your birthday trip, my love. I hope you enjoy every minute of it."
+          ]
+        }
+      ],
+      sweetNote: [
+        "Some of my favorite hours with you have been over food. We've eaten our way through more cities than I can keep track of by now, and there is no one I'd rather sit across a table from than you.",
+        "Today I'm taking you to a city known for almost nothing else."
+      ],
+      reveal: {
+        title: "Hello, San Sebastián",
+        body: "Today is going to be a feast, so pace yourself, because we are going to be eating all day. We're flying out early to San Sebastián, the food capital of Spain, and checking into Hotel María Cristina. We start at Mercado de la Bretxa with coffee and a tortilla pintxo. Then we put your name on the actual paper list at Bar Néstor for the legendary tortilla, because yes, you really do have to write it down hours in advance. Walk La Concha promenade because the bay views are unreal. Then a proper pintxos crawl tonight: Atari for the huevo trufado, then Tamboril, and dinner at Bodegón Alejandro.",
+        note: "Pace yourself, my love."
+      }
+    },
+
+    /* ════════════════════════════════════════════════════════════
+       DAY 3 · MAY 11 · MONTE IGUELDO + PINTXOS CRAWL
+       ════════════════════════════════════════════════════════════ */
+    {
+      date: "Monday · May 11",
+      lockedTitle: "All uphill, all worth it.",
+      questions: [
+        {
+          // Photo: couple by lake in Leavenworth, Washington — our very first
+          // road trip together. Theme: road trips, jamming in the car, hopes
+          // for many more in Texas.
+          type: "choice",
+          image: "images/day3-q1.jpg",
+          prompt: "This photo is from our very first road trip together. <em>Where were we?</em>",
+          options: [
+            "Leavenworth, Washington",
+            "Hallstatt, Austria",
+            "Lake Como, Italy",
+            "Lucerne, Switzerland"
+          ],
+          answer: "Leavenworth, Washington",
+          hint: "You don't need a passport for this one. Bavarian-themed town in the Cascades.",
+          afterCorrect: [
+            "Road trips have become a big part of how we love each other. Something about being in the car together, music turned up, no real schedule for the day, just driving and figuring out where we're stopping for food.",
+            "Now that we live in Texas, a state literally built around driving, I want us to take so many more of these. Just us, the car, the playlist, and wherever we feel like ending up that night."
+          ]
+        },
+        {
+          // Video: Maya in Texas Tech sweatshirt at Nikhil's apartment — one
+          // of her first visits, post-modules. She was hallucinating a
+          // patient-care scenario. We took a shot of Kahlúa that night,
+          // repeated on our anniversary in 2022.
+          type: "choice",
+          image: "images/day3-q2.mp4",
+          prompt: "This was one of the first times you ever came up to visit me. You'd been doing modules all day, and you were so deep in it that you were hallucinating we were in the middle of a patient care scenario right there in my apartment. Right before this, we took a shot of something we ended up taking again on our anniversary in 2022. <em>What was the shot?</em>",
+          options: [
+            "Kahlúa",
+            "Tequila",
+            "Vodka",
+            "Whiskey"
+          ],
+          answer: "Kahlúa",
+          hint: "Sweet. Coffee-flavored. You always order it in espresso martinis.",
+          afterCorrect: [
+            "You were so deep in those modules that night, you'd quietly checked out and started narrating a patient-care scenario at my kitchen counter. I still laugh thinking about it.",
+            "The same shot ended up meaning two completely different things two years apart. The first time, it was you barely surviving a study day. The second time, on our anniversary, it was us choosing to remember the first."
+          ]
+        },
+        {
+          // Video: Maya dancing in our apartment in the sherpa-with-leather
+          // jacket. Around this time I was obsessed with the song "Jedha
+          // Nasha" and Maya hated it.
+          type: "choice",
+          image: "images/day3-q3.mp4",
+          prompt: "This was after we'd moved into one of our favorite apartments we've ever lived in. Around this time, there was a song I was completely obsessed with that you absolutely hated. <em>What was it?</em>",
+          options: [
+            "Jedha Nasha",
+            "Brown Munde",
+            "Kala Chashma",
+            "Tum Hi Ho"
+          ],
+          answer: "Jedha Nasha",
+          hint: "Punjabi. The kind of song you'd hear me play three times in a row.",
+          afterCorrect: [
+            "I played that song everywhere in that apartment. In the car, in the kitchen, every time we were getting ready to go somewhere. You'd sigh, I'd smile, and we'd both keep going.",
+            "Some of my favorite memories from any apartment we've ever lived in are from that one. You getting ready for a night out, me playing the same song for the hundredth time, and you somehow still loving me through it."
+          ]
+        }
+      ],
+      sweetNote: [
+        "We've had a lot of those long days together, the ones that start somewhere beautiful and end somewhere a little crazy.",
+        "Today is one of those. We'll keep it more in check this time, but I still need you to bring your A-game."
+      ],
+      reveal: {
+        title: "The view, then the long night",
+        body: "Today is one of those days that starts up high. We're taking the 1912 wooden funicular up Monte Igueldo first thing, because the view from up there is the kind you don't forget. Then down for lunch at La Viña, and an easy afternoon wandering Gros and Zurriola beach with vermut at Bodega Donostiarra. Tonight is the pintxos crawl I've been hyping for weeks. Six bars: La Cuchara de San Telmo, then Borda Berri for the kebab de carrillera, Goiz Argi for the brocheta de gambas, Ganbara for the txangurro, Casa Vergara, and finally La Viña for the cheesecake that put the city on the map.",
+        note: "Bring it tonight, my love."
+      }
+    },
+
+    /* ════════════════════════════════════════════════════════════
+       DAY 4 · MAY 12 · GETARIA + RETURN TO BARCELONA
+       ════════════════════════════════════════════════════════════ */
+    {
+      date: "Tuesday · May 12",
+      lockedTitle: "Wine, salt air, then a runway.",
+      questions: [
+        {
+          // Video: from a sushi making class at Nobu, Cabo. We've also stayed
+          // at the Hard Rock right next door.
+          type: "choice",
+          image: "images/day4-q1.mp4",
+          prompt: "This was from one of our most memorable vacations: Cabo, where we stayed at Nobu. There's another hotel right next door to Nobu that we've also stayed at. <em>What's it called?</em>",
+          options: [
+            "Hard Rock Cabo",
+            "One&Only Palmilla",
+            "The Cape",
+            "Esperanza"
+          ],
+          answer: "Hard Rock Cabo",
+          hint: "Chain hotel. Known for music memorabilia in the lobby.",
+          afterCorrect: [
+            "This video is from the sushi making class we took at Nobu, which was beautiful chaos. We rolled until our wrists hurt, ate everything we made, and then ate everything they brought out after. I don't think we were hungry again until breakfast the next morning.",
+            "Some trips just stay with you, and Cabo was one of those for me. The food, the room, the ocean every time we stepped out, all of it."
+          ]
+        },
+        {
+          // Video: Maya at Restoration Hardware in Napa — glass-domed
+          // restaurant, chandeliers, the white wine in her hand. Theme: SF
+          // didn't work out, but Napa wine country was the silver lining.
+          type: "choice",
+          image: "images/day4-q2.mp4",
+          prompt: "We've taken a lot of wine tasting trips up to Napa over the years. <em>Where was this particular spot?</em>",
+          options: [
+            "Restoration Hardware",
+            "Twomey",
+            "Cakebread Cellars",
+            "Stag's Leap"
+          ],
+          answer: "Restoration Hardware",
+          hint: "A furniture store turned wine country destination. Glass dome. Chandeliers. A fountain in the courtyard.",
+          afterCorrect: [
+            "San Francisco wasn't our favorite chapter. The city didn't really click for us, the job I took there fell apart, and we left as soon as we could.",
+            "But we drove up to Napa every chance we got those few months, and that's where we really learned to love wine. Every tasting was a little smarter than the last. We came out of that summer with palates we didn't have before, and a whole part of the world we wouldn't have known otherwise. What I love about us is right there in that chapter. Wherever we land, we figure out how to make the best of it."
+          ]
+        }
+      ],
+      sweetNote: [],
+      reveal: {
+        title: "More wine country, this time on the ocean",
+        body: "After the last few days, today is going to slow down. We're taking a cab over to Getaria, a tiny town on the Basque coast, for a tour and tasting at Txomin Etxaniz. The vineyards are right on the Atlantic, and they pour the txakoli from way up high. After the tasting, lunch at Bar Antonio, then one more walk along La Concha because we won't be back here for a while. Evening flight back to Barcelona, and we'll close it out with low-key tapas to land softly.",
+        note: "Just you, me, and the sea today."
+      }
+    },
+
+    /* ════════════════════════════════════════════════════════════
+       DAY 5 · MAY 13 · BARCELONA · GOTHIC QUARTER
+       ════════════════════════════════════════════════════════════ */
+    {
+      date: "Wednesday · May 13",
+      lockedTitle: "Stone streets and small plates.",
+      questions: [
+        {
+          // Video: Maya in leather jacket — pulls forward to her year as a
+          // nurse. She made an Instagram page with BSN, RN credentials.
+          type: "choice",
+          image: "images/day5-q1.mp4",
+          prompt: "You spent about a year working as a nurse. When you were doing it, you made an Instagram page for yourself. <em>What credentials did you put on it?</em>",
+          options: [
+            "BSN, RN",
+            "ADN, RN",
+            "MSN, RN",
+            "LPN"
+          ],
+          answer: "BSN, RN",
+          hint: "Bachelor of Science in Nursing. Registered Nurse.",
+          afterCorrect: [
+            "I'm so proud of how you've made this career transition. It hasn't been easy, and you've worked really hard to get to where you are.",
+            "You inspire me every single day. It took real strength to do what you did, and I love getting to watch all of it up close."
+          ]
+        },
+        {
+          // Video: bustling plaza walk — pivots to our trip to Cappadocia,
+          // Turkey, where we bought two pieces of pottery for the house.
+          type: "choice",
+          image: "images/day5-q2.mp4",
+          prompt: "When we went to Turkey, we specifically went to Cappadocia. <em>We bought two of what items there?</em>",
+          options: [
+            "Pottery",
+            "Carpets",
+            "Lanterns",
+            "Evil eye charms"
+          ],
+          answer: "Pottery",
+          hint: "Hand-thrown. Heavy to carry back. Worth every hassle.",
+          afterCorrect: [
+            "I love how intentional you are about turning our house into a home. You have a real gift for interior design, finding pieces that feel warm and modern at the same time, and somehow making everything belong together.",
+            "My favorite part of how we travel is that we don't really do trinkets. We bring things home that mean something, things with a story behind them that turn into actual art pieces in our house. Today is a perfect day to find a few more pieces from Barcelona for the collection."
+          ]
+        }
+      ],
+      sweetNote: [],
+      reveal: {
+        title: "Through the Gothic Quarter",
+        body: "Today we wander. Coffee at Mesón to start, then walking through Plaça de Catalunya and Via Laietana, the Temple d'August, the Cathedral, and Plaça del Rei. Jamón ibérico tasting at Reserva Ibérica before lunch, which is paella at Cherriff. As we go, keep your eyes open for things that could come home with us. The Gothic Quarter has small shops tucked into every alley, and that's exactly the kind of treasure hunt I want to do with you. Sunset drinks at The ROOF, then dinner at Contraban.",
+        note: "Find me something we'd put in the entryway."
+      }
+    },
+
+    /* ════════════════════════════════════════════════════════════
+       DAY 6 · MAY 14 · GAUDÍ + GRÀCIA + BUNKERS
+       ════════════════════════════════════════════════════════════ */
+    {
+      date: "Thursday · May 14",
+      lockedTitle: "Gaudí, basically built it for us.",
+      questions: [
+        {
+          // Photo: Tower 12 Seattle sunset view. The night we first said
+          // "I love you" to each other, very early in the relationship.
+          type: "choice",
+          image: "images/day6-q1.jpg",
+          prompt: "Anytime I see photos of Tower 12, I think about that one night we were up there. So early into our relationship, but we both already knew. I was sitting there frozen, trying to figure out the perfect way to say it. <em>What did you finally tell me to just say?</em>",
+          options: [
+            "I love you",
+            "I'm yours",
+            "Move in with me",
+            "Marry me"
+          ],
+          answer: "I love you",
+          hint: "Three words. The hardest first three I had ever said.",
+          afterCorrect: [
+            "That night still gets me every time I see this view. We both knew where we were headed by then. I was sitting there frozen, trying to figure out the perfect way to say it, and you finally just told me to say it. So I did.",
+            "I'm so glad you nudged me past my own hesitation. I would have figured it out on my own eventually, but I love that you were the one who knew I needed the push."
+          ]
+        },
+        {
+          // Photo: hike with Maya's parents — Rattlesnake Ledge in WA. Theme:
+          // hopes to get back into fitness together, long healthy life as a pair.
+          type: "choice",
+          image: "images/day6-q2.jpg",
+          prompt: "Hiking is something I want to do so much more of with you. One of the most memorable hikes we've done was with your parents. <em>What was it?</em>",
+          options: [
+            "Rattlesnake Ledge",
+            "Mailbox Peak",
+            "Mount Si",
+            "Wallace Falls"
+          ],
+          answer: "Rattlesnake Ledge",
+          hint: "Pacific Northwest. Steep climb. The lookout over the lake is the iconic shot.",
+          afterCorrect: [
+            "I love that we're getting back into fitness together. There's something about doing the hard stuff side by side, with the same goals, and pushing each other on the days one of us doesn't want to.",
+            "I want to be intentional about this with you again. The food, the gym, all of it. I want a long, healthy life with you, and as long as we have each other, I know we can stay motivated through anything."
+          ]
+        }
+      ],
+      sweetNote: [],
+      reveal: {
+        title: "Today is for the views",
+        body: "Today is one of those days where Barcelona shows off. We're going to see Sagrada Família and Park Güell from the outside, because the views are the whole point. Lunch at La Pepita, then wander through Gràcia because it might be my favorite neighborhood in the city. Around sunset, we head up to Bunkers del Carmel for the panoramic over all of Barcelona. Bring a layer because it gets cold up there. Tapas dinner after to close it out.",
+        note: "The view from up there is the photo of the trip."
+      }
+    },
+
+    /* ════════════════════════════════════════════════════════════
+       DAY 7 · MAY 15 · LA BOQUERIA + CARNAL + DRY MARTINI
+       ════════════════════════════════════════════════════════════ */
+    {
+      date: "Friday · May 15",
+      lockedTitle: "The one with the steakhouse.",
+      questions: [
+        {
+          // Photo: one of our first dates. Maya hard-launched me with this
+          // photo on her Instagram. She ordered the wagyu filet mignon.
+          type: "choice",
+          image: "images/day7-q1.jpg",
+          prompt: "This was one of our first dates, and you hard launched me on Instagram with this photo afterward. <em>What did you order at dinner that night?</em>",
+          options: [
+            "Wagyu filet mignon",
+            "Ribeye",
+            "Sea bass",
+            "Lobster ravioli"
+          ],
+          answer: "Wagyu filet mignon",
+          hint: "Rich. Decadent. The cut you've ordered everywhere we've been since.",
+          afterCorrect: [
+            "Eating out at romantic restaurants has always been one of our things, and today won't be any different. There's something about figuring out the best version of a dish in a new city, ordering it together, and seeing if it lives up to the hype.",
+            "My world has expanded so much since I met you. You've introduced me to flavors, ingredients, and entire kinds of food I would have walked right past on my own. I love getting to try all of it with you."
+          ]
+        },
+        {
+          // Photo: Tulip Festival 2021, daffodil field. This happened right
+          // after we got back from a Hawaii trip.
+          type: "choice",
+          image: "images/day7-q2.jpg",
+          prompt: "This was when we went to the Tulip Festival in 2021. It happened right after we got back from a trip together. <em>Where had we just come back from?</em>",
+          options: [
+            "Hawaii",
+            "Mexico",
+            "Bali",
+            "Cabo"
+          ],
+          answer: "Hawaii",
+          hint: "Tropical. Sand. Long flight from the West Coast.",
+          afterCorrect: [
+            "That was such a peaceful day together. We walked through the flowers, took our time, and just enjoyed being there. It felt like a slow exhale after Hawaii.",
+            "What I remember most is that it happened right before you were about to move up to Seattle. I was so excited that you were finally going to be completely mine, all the time."
+          ]
+        }
+      ],
+      sweetNote: [],
+      reveal: {
+        title: "From the market to the martini",
+        body: "Today starts at La Boqueria, the famous market right off La Rambla, where the produce alone is something to see. Lunch at El Nacional, and then we walk it off through Ciutadella Park. For dinner, I've booked us into Wild Carnal Steak House, and we'll close out the night at Dry Martini Barcelona, the iconic cocktail bar.",
+        note: "I cannot wait for tonight, my love."
+      }
+    },
+
+    /* ════════════════════════════════════════════════════════════
+       DAY 8 · MAY 16 · PASSEIG DE GRÀCIA + EIXAMPLE + TAPAS
+       ════════════════════════════════════════════════════════════ */
+    {
+      // Day 8 is permanently locked on the site. The "in-person" reveal
+      // happens on the actual last day of the trip.
+      date: "Saturday · May 16",
+      lockedTitle: "Saved for in person.",
+      locked: true,
+      lockedMessage: [
+        "This one I'm saving for in person, my love.",
+        "Our last day in Barcelona is something I want to share with you face to face, not through a screen.",
+        "Stay tuned."
+      ]
+    }
+
+  ]
+};
+/* ============================================================
+   END CUSTOMIZATION
+   ============================================================ */
+
+const STORAGE_KEY = "mayaTrip2026.unlocked.v4";
+const state = {
+  unlocked: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")),
+  activeDay: null,
+  qIdx: 0,           // current question index within the active day
+  phase: "questions" // "questions" | "note" | "reveal"
+};
+
+const $days = document.getElementById('days');
+const $overlay = document.getElementById('overlay');
+const $modalDay = document.getElementById('modalDay');
+const $modalStep = document.getElementById('modalStep');
+const $modalBody = document.getElementById('modalBody');
+const $closeBtn = document.getElementById('closeBtn');
+const $counterNum = document.getElementById('counterNum');
+const $finale = document.getElementById('finale');
+const $resetBtn = document.getElementById('resetBtn');
+
+function persist(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.unlocked]));
+}
+function pad(n){ return String(n).padStart(2, '0'); }
+function escapeAttr(s){ return String(s).replace(/"/g, '&quot;'); }
+
+function renderMedia(src){
+  if (!src) return '';
+  const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
+  if (isVideo){
+    return `<video class="puzzle-image" src="${src}" autoplay loop muted playsinline preload="metadata"></video>`;
+  }
+  return `<img class="puzzle-image" src="${src}" alt="" />`;
+}
+function normalize(s){
+  return String(s).trim().toLowerCase().replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' ');
+}
+
+function renderDays(){
+  $days.innerHTML = '';
+  CONFIG.days.forEach((day, idx) => {
+    const isUnlocked = state.unlocked.has(idx);
+    const row = document.createElement('div');
+    row.className = 'day' + (isUnlocked ? ' unlocked' : '');
+    row.dataset.idx = idx;
+    row.innerHTML = `
+      <div class="day-num">${pad(idx + 1)}</div>
+      <div class="day-meta">
+        <div class="day-date">${day.date}</div>
+        <div class="day-title">${isUnlocked ? day.reveal.title : `<em>${day.lockedTitle}</em>`}</div>
+      </div>
+      <div class="day-cta">${isUnlocked ? 'Unlocked' : (day.locked ? 'In person' : 'Open →')}</div>
+      ${isUnlocked ? `
+        <div class="reveal">
+          <p class="reveal-body">${day.reveal.body}</p>
+          ${day.reveal.note ? `<div class="reveal-note">${day.reveal.note}</div>` : ''}
+        </div>
+      ` : ''}
+    `;
+    row.addEventListener('click', () => openDay(idx));
+    $days.appendChild(row);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const n = state.unlocked.size;
+  const totalUnlockable = CONFIG.days.filter(d => !d.locked).length;
+  $counterNum.textContent = pad(n);
+  const $total = document.getElementById('counterTotal');
+  if ($total) $total.textContent = totalUnlockable;
+  if (n === totalUnlockable) {
+    $finale.classList.add('visible');
+  } else {
+    $finale.classList.remove('visible');
+  }
+}
+
+function openDay(idx){
+  state.activeDay = idx;
+  const day = CONFIG.days[idx];
+  $modalDay.textContent = day.date;
+
+  if (state.unlocked.has(idx)){
+    state.phase = "reveal";
+    renderReveal();
+  } else if (day.locked){
+    state.phase = "locked";
+    renderLockedMessage();
+  } else if (day.intro && (Array.isArray(day.intro) ? day.intro.length : day.intro)){
+    state.phase = "intro";
+    renderIntro();
+  } else {
+    state.qIdx = 0;
+    state.phase = "questions";
+    renderQuestion();
+  }
+  $overlay.classList.add('active');
+}
+
+function renderLockedMessage(){
+  const day = CONFIG.days[state.activeDay];
+  $modalStep.textContent = "Saved for in person";
+  const lines = Array.isArray(day.lockedMessage) ? day.lockedMessage : [day.lockedMessage];
+  $modalBody.innerHTML = `
+    <div class="intro-note">
+      ${lines.map(l => `<p>${l}</p>`).join('')}
+      <div class="modal-actions" style="margin-top: 32px;">
+        <button class="btn btn-ghost" id="closeLockedBtn">Close</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('closeLockedBtn').addEventListener('click', closeModal);
+}
+
+function renderIntro(){
+  const day = CONFIG.days[state.activeDay];
+  $modalStep.textContent = "A note before";
+  const lines = Array.isArray(day.intro) ? day.intro : [day.intro];
+  $modalBody.innerHTML = `
+    <div class="intro-note">
+      ${lines.map(l => `<p>${l}</p>`).join('')}
+      <div class="modal-actions" style="margin-top: 32px;">
+        <button class="btn btn-primary" id="beginBtn">Begin →</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('beginBtn').addEventListener('click', () => {
+    state.qIdx = 0;
+    state.phase = "questions";
+    renderQuestion();
+  });
+}
+
+function renderQuestion(){
+  const day = CONFIG.days[state.activeDay];
+  const q = day.questions[state.qIdx];
+  const total = day.questions.length;
+
+  $modalStep.textContent = `Question ${state.qIdx + 1} / ${total}`;
+
+  const stepperHTML = `<div class="stepper">${
+    day.questions.map((_, i) => {
+      const cls = i < state.qIdx ? 'done' : (i === state.qIdx ? 'active' : '');
+      return `<div class="stepper-dot ${cls}"></div>`;
+    }).join('')
+  }</div>`;
+
+  let inputHTML = '';
+  if (q.type === 'choice'){
+    inputHTML = `
+      <div class="puzzle-options">
+        ${q.options.map((opt) => `
+          <button class="puzzle-option" data-opt="${escapeAttr(opt)}">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="hintBtn">Hint</button>
+      </div>
+    `;
+  } else {
+    inputHTML = `
+      <input type="text" class="puzzle-input" id="puzzleInput" autocomplete="off" placeholder="your answer" />
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="submitBtn">Submit</button>
+        <button class="btn btn-ghost" id="hintBtn">Hint</button>
+      </div>
+    `;
+  }
+
+  $modalBody.innerHTML = `
+    ${stepperHTML}
+    ${renderMedia(q.image)}
+    <div class="puzzle-prompt">${q.prompt}</div>
+    ${inputHTML}
+    <div class="hint" id="hintEl"></div>
+  `;
+
+  if (q.type === 'choice'){
+    $modalBody.querySelectorAll('.puzzle-option').forEach(btn => {
+      btn.addEventListener('click', () => attemptAnswer(btn.dataset.opt, btn));
+    });
+    document.getElementById('hintBtn').addEventListener('click', showHint);
+  } else {
+    const input = document.getElementById('puzzleInput');
+    setTimeout(() => input.focus(), 50);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') attemptAnswer(input.value);
+    });
+    document.getElementById('submitBtn').addEventListener('click', () =>
+      attemptAnswer(input.value));
+    document.getElementById('hintBtn').addEventListener('click', showHint);
+  }
+}
+
+function attemptAnswer(value, btnEl){
+  const day = CONFIG.days[state.activeDay];
+  const q = day.questions[state.qIdx];
+  const accepted = Array.isArray(q.answer) ? q.answer : [q.answer];
+  const correct = accepted.some(a => normalize(a) === normalize(value));
+  const hintEl = document.getElementById('hintEl');
+
+  if (correct){
+    if (btnEl) btnEl.classList.add('right');
+    hintEl.textContent = "Correct.";
+    hintEl.className = "hint success";
+    if (q.afterCorrect){
+      // Show the per-photo follow-up beat with a Next button
+      setTimeout(() => renderAfterCorrect(q.afterCorrect), 700);
+    } else {
+      setTimeout(advanceQuestion, 600);
+    }
+  } else {
+    if (btnEl){
+      btnEl.classList.add('wrong');
+      setTimeout(() => btnEl.classList.remove('wrong'), 600);
+    } else {
+      const input = document.getElementById('puzzleInput');
+      if (input){
+        input.classList.add('shake');
+        setTimeout(() => input.classList.remove('shake'), 600);
+      }
+    }
+    hintEl.textContent = "Not quite. Try again.";
+    hintEl.className = "hint error";
+  }
+}
+
+function showHint(){
+  const day = CONFIG.days[state.activeDay];
+  const q = day.questions[state.qIdx];
+  const hintEl = document.getElementById('hintEl');
+  hintEl.textContent = q.hint;
+  hintEl.className = "hint";
+}
+
+function advanceQuestion(){
+  const day = CONFIG.days[state.activeDay];
+  state.qIdx += 1;
+  if (state.qIdx >= day.questions.length){
+    const hasNote = day.sweetNote && (Array.isArray(day.sweetNote) ? day.sweetNote.length : true);
+    if (hasNote){
+      state.phase = "note";
+      renderSweetNote();
+    } else {
+      // No closing note on this day — unlock and go straight to the reveal
+      state.unlocked.add(state.activeDay);
+      persist();
+      renderDays();
+      state.phase = "reveal";
+      renderReveal();
+    }
+  } else {
+    renderQuestion();
+  }
+}
+
+function renderAfterCorrect(text){
+  const lines = Array.isArray(text) ? text : [text];
+  $modalBody.innerHTML = `
+    <div class="after-correct">
+      <div class="check-mark">✓ Yes.</div>
+      ${lines.map(l => `<p>${l}</p>`).join('')}
+      <div class="modal-actions" style="margin-top: 28px;">
+        <button class="btn btn-primary" id="afterNextBtn">Next →</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('afterNextBtn').addEventListener('click', advanceQuestion);
+}
+
+function renderSweetNote(){
+  const day = CONFIG.days[state.activeDay];
+  $modalStep.textContent = "A note before";
+  const lines = Array.isArray(day.sweetNote) ? day.sweetNote : [day.sweetNote];
+  $modalBody.innerHTML = `
+    <div class="sweet-note">
+      <div class="corner-mark">&ldquo;</div>
+      ${lines.map(l => `<p>${l}</p>`).join('')}
+      <div class="modal-actions" style="margin-top: 36px;">
+        <button class="btn btn-primary" id="nextBtn">See the plan →</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    state.unlocked.add(state.activeDay);
+    persist();
+    renderDays();
+    state.phase = "reveal";
+    renderReveal();
+  });
+}
+
+function renderReveal(){
+  const day = CONFIG.days[state.activeDay];
+  $modalStep.textContent = "Unlocked";
+  $modalBody.innerHTML = `
+    <div class="reveal-phase">
+      <h2 style="margin-bottom: 24px;">${day.reveal.title}</h2>
+      <p class="reveal-modal-body">${day.reveal.body}</p>
+      ${day.reveal.note ? `<div class="reveal-modal-note">${day.reveal.note}</div>` : ''}
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="closeInline">Close</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('closeInline').addEventListener('click', closeModal);
+}
+
+function closeModal(){
+  $overlay.classList.remove('active');
+  state.activeDay = null;
+  state.qIdx = 0;
+  state.phase = "questions";
+}
+
+$overlay.addEventListener('click', e => {
+  if (e.target === $overlay) closeModal();
+});
+$closeBtn.addEventListener('click', closeModal);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $overlay.classList.contains('active')) closeModal();
+});
+
+$resetBtn.addEventListener('click', () => {
+  if (confirm("Reset all unlocked days?")){
+    state.unlocked.clear();
+    persist();
+    renderDays();
+  }
+});
+
+renderDays();
+</script>
+</body>
+</html>
